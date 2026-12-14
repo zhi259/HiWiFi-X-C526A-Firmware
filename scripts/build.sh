@@ -455,6 +455,17 @@ for symbol in \
     CONFIG_PACKAGE_kmod-tun \
     CONFIG_PACKAGE_kmod-inet-diag \
     CONFIG_PACKAGE_kmod-netlink-diag \
+    CONFIG_PACKAGE_kmod-usb-storage \
+    CONFIG_PACKAGE_kmod-usb-storage-uas \
+    CONFIG_PACKAGE_kmod-fs-ext4 \
+    CONFIG_PACKAGE_kmod-fs-vfat \
+    CONFIG_PACKAGE_kmod-fs-exfat \
+    CONFIG_PACKAGE_kmod-fs-ntfs3 \
+    CONFIG_PACKAGE_kmod-usb-acm \
+    CONFIG_PACKAGE_kmod-usb-serial \
+    CONFIG_PACKAGE_kmod-usb-serial-ch341 \
+    CONFIG_PACKAGE_kmod-usb-serial-cp210x \
+    CONFIG_PACKAGE_kmod-usb-serial-ftdi \
     CONFIG_PACKAGE_liquid-formula \
     CONFIG_PACKAGE_luci-app-liquid-formula \
     CONFIG_PACKAGE_luci-app-ddns \
@@ -634,6 +645,11 @@ for pkg in \
     kmod-fs-vfat \
     kmod-fs-exfat \
     kmod-fs-ntfs3 \
+    kmod-usb-acm \
+    kmod-usb-serial \
+    kmod-usb-serial-ch341 \
+    kmod-usb-serial-cp210x \
+    kmod-usb-serial-ftdi \
     block-mount \
     usbutils \
     e2fsprogs; do
