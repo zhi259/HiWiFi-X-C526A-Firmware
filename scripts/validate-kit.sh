@@ -10,6 +10,15 @@ need_exec() {
 }
 need_file "$KIT_DIR/.config"
 need_file "$KIT_DIR/files/qcom-ipq4019-c526a.dts"
+DTS="$KIT_DIR/files/qcom-ipq4019-c526a.dts"
+for node in "&usb2 {" "&usb3 {" "&usb2_hs_phy {" "&usb3_hs_phy {" "&usb3_ss_phy {"; do
+    grep -Fq "$node" "$DTS" || {
+        echo "ERROR: required C526A USB DTS override is missing: $node" >&2; exit 1;
+    }
+done
+if grep -Eq "^[[:space:]]*usb2@60f8800[[:space:]]*\\{|^[[:space:]]*usb3@8af8800[[:space:]]*\\{" "$DTS"; then
+    echo "ERROR: obsolete orphan USB controller node names found in C526A DTS" >&2; exit 1;
+fi
 need_file "$KIT_DIR/scripts/apply-c526a.sh"
 grep -Fq 'package/base-files/files/bin/config_generate' "$KIT_DIR/scripts/apply-c526a.sh" || {
     echo 'ERROR: apply-c526a.sh does not patch config_generate for the clean-install LAN default' >&2; exit 1;
@@ -18,6 +27,17 @@ grep -Fq '192.168.5.1' "$KIT_DIR/scripts/apply-c526a.sh" || {
     echo 'ERROR: config_generate default LAN address patch is missing' >&2; exit 1;
 }
 for symbol in \
+    CONFIG_PACKAGE_kmod-usb-storage \
+    CONFIG_PACKAGE_kmod-usb-storage-uas \
+    CONFIG_PACKAGE_kmod-fs-ext4 \
+    CONFIG_PACKAGE_kmod-fs-vfat \
+    CONFIG_PACKAGE_kmod-fs-exfat \
+    CONFIG_PACKAGE_kmod-fs-ntfs3 \
+    CONFIG_PACKAGE_kmod-usb-acm \
+    CONFIG_PACKAGE_kmod-usb-serial \
+    CONFIG_PACKAGE_kmod-usb-serial-ch341 \
+    CONFIG_PACKAGE_kmod-usb-serial-cp210x \
+    CONFIG_PACKAGE_kmod-usb-serial-ftdi \
     CONFIG_PACKAGE_luci-app-passwall \
     CONFIG_PACKAGE_luci-app-passwall_INCLUDE_SingBox \
     CONFIG_PACKAGE_luci-app-ddns \
